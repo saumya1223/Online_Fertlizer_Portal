@@ -38,26 +38,98 @@
         </div>
 
         <div class="form-element">
-          <label for="soilType" data-i18n="soil_type">Soil Type</label>
-          <select id="soilType" name="Soil Type" required>
-            <option value="">Select your soil type</option>
+          <label for="cropType" data-i18n="crop_type">Crop Type</label>
+          <select id="cropType" name="Crop Type" required>
+            <option value="">Select your crop</option>
+            <option value="Wheat">Wheat</option>
+            <option value="Rice">Rice</option>
+            <option value="Maize">Maize</option>
+            <option value="Cotton">Cotton</option>
+            <option value="Sugarcane">Sugarcane</option>
+            <option value="Potato">Potato</option>
+            <option value="Tomato">Tomato</option>
+            <option value="Onion">Onion</option>
+            <option value="Groundnut">Groundnut</option>
+            <option value="Soybean">Soybean</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-element">
+          <label for="locationState">State</label>
+          <input
+            type="text"
+            id="locationState"
+            name="State"
+            placeholder="e.g., Uttar Pradesh"
+            required
+          />
+        </div>
+
+        <div class="form-element">
+          <label for="locationDistrict">District</label>
+          <input
+            type="text"
+            id="locationDistrict"
+            name="District"
+            placeholder="e.g., Aligarh"
+            required
+          />
+        </div>
+
+        <div class="form-element">
+          <label for="locationVillage">Village (optional)</label>
+          <input
+            type="text"
+            id="locationVillage"
+            name="Village"
+            placeholder="e.g., Village Name"
+          />
+        </div>
+
+        <div class="form-element">
+          <label for="landArea">Land Area</label>
+          <input
+            type="text"
+            id="landArea"
+            name="Land Area"
+            placeholder="e.g., 1 acre or 0.5 hectare"
+            required
+          />
+        </div>
+
+        <div class="form-element">
+          <label for="irrigationType">Irrigation Type</label>
+          <select id="irrigationType" name="Irrigation Type" required>
+            <option value="">Select irrigation type</option>
+            <option value="Rainfed">Rainfed</option>
+            <option value="Canal">Canal</option>
+            <option value="Tube Well">Tube Well</option>
+            <option value="Drip">Drip Irrigation</option>
+            <option value="Sprinkler">Sprinkler Irrigation</option>
+          </select>
+        </div>
+
+        <div class="form-element">
+          <label for="previousCrop">Previous Crop (optional)</label>
+          <input
+            type="text"
+            id="previousCrop"
+            name="Previous Crop"
+            placeholder="e.g., Paddy, Maize"
+          />
+        </div>
+
+        <div class="form-element">
+          <label for="soilType" data-i18n="soil_type">Soil Type (optional)</label>
+          <select id="soilType" name="Soil Type">
+            <option value="">Let the system estimate</option>
             <option value="Sandy Loam">Sandy Loam</option>
             <option value="Clay Soil">Clay Soil</option>
             <option value="Loamy Soil">Loamy Soil</option>
             <option value="Silt Soil">Silt Soil</option>
             <option value="Chalky Soil">Chalky Soil</option>
           </select>
-        </div>
-
-        <div class="form-element">
-          <label for="cropType" data-i18n="crop_type">Crop Type</label>
-          <input
-            type="text"
-            id="cropType"
-            name="Crop Type"
-            placeholder="e.g., Wheat, Rice, Corn"
-            required
-          />
         </div>
 
         <div class="form-element">
@@ -93,17 +165,6 @@
             <option value="Hindi">Hindi</option>
             <option value="English">English</option>
           </select>
-        </div>
-
-        <div class="form-element">
-          <label for="farmLocation" data-i18n="farm_location">Farm Location</label>
-          <input
-            type="text"
-            id="farmLocation"
-            name="Farm Location"
-            placeholder="e.g., District, State"
-            required
-          />
         </div>
 
         <button type="submit" id="submitBtn" data-i18n="submit_feedback">Submit Feedback</button>

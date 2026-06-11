@@ -239,23 +239,26 @@ document.getElementById("dynamicForm").addEventListener("submit", async (event) 
   const feedbackFieldText = form.elements["Feedback"].value.trim();
   const feedbackText =
     feedbackFieldText || `${voiceFinalTranscript} ${voiceInterimTranscript}`.trim();
-  if (!feedbackText) {
-    const msg = t("submit_need_feedback");
-    setVoiceStatus(msg);
-    resultsDisplay.innerHTML = `<p class="error-message">${msg}</p>`;
-    resultsDisplay.classList.add("error-message");
-    return;
+  if (feedbackText) {
+    form.elements["Feedback"].value = feedbackText;
   }
-  form.elements["Feedback"].value = feedbackText;
 
   const payload = {
     fullName: form.elements["Full Name"].value.trim(),
-    soilType: form.elements["Soil Type"].value.trim(),
     cropType: form.elements["Crop Type"].value.trim(),
+    state: form.elements["State"].value.trim(),
+    district: form.elements["District"].value.trim(),
+    village: form.elements["Village"]?.value.trim() || "",
+    landArea: form.elements["Land Area"].value.trim(),
+    irrigationType: form.elements["Irrigation Type"].value.trim(),
+    previousCrop: form.elements["Previous Crop"]?.value.trim() || "",
+    soilType: form.elements["Soil Type"]?.value.trim() || "",
     feedback: feedbackText,
-    farmLocation: form.elements["Farm Location"].value.trim(),
     responseLanguage: getSelectedResponseLanguage(),
   };
+
+  // Build farmLocation from state and district for backend compatibility
+  payload.farmLocation = `${payload.district}, ${payload.state}`;
 
   submitBtn.disabled = true;
   resultsDisplay.classList.remove("error-message");

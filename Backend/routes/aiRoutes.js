@@ -138,12 +138,18 @@ async function callChatModel(prompt, system = "You are a precise JSON-only assis
 }
 
 async function generateFertilizerPlan(payload) {
-  const requiredFields = ["fullName", "soilType", "cropType", "feedback", "farmLocation"];
+  // Only require fullName and cropType; soil type and feedback are optional
+  const requiredFields = ["fullName", "cropType"];
   const missing = requiredFields.filter((field) => !String(payload[field] || "").trim());
   if (missing.length) {
     const err = new Error(`Missing required fields: ${missing.join(", ")}`);
     err.status = 400;
     throw err;
+  }
+
+  // Build farmLocation if not provided
+  if (!payload.farmLocation) {
+    payload.farmLocation = [payload.district, payload.state].filter(Boolean).join(", ");
   }
 
   const cfg = getProviderConfig();
