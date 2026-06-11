@@ -180,7 +180,7 @@ router.post("/signup/send-otp", async (req, res) => {
       subject: "Signup OTP",
       text: `Your Signup OTP is: ${otp}`,
     },
-    (err, info) => {
+    (err, _info) => {
       if (err) {
         console.log("❌ Signup Email Error:", err);
         return res.status(500).json({ message: `Email sending failed: ${err.message}` });
@@ -245,7 +245,7 @@ router.post("/login/send-otp", async (req, res) => {
       subject: "Login OTP",
       text: `Your Login OTP is: ${otp}`,
     },
-    (err, info) => {
+    (err, _info) => {
       if (err) {
         console.log("❌ Login Email Error:", err);
         return res.status(500).json({ message: `Email sending failed: ${err.message}` });
