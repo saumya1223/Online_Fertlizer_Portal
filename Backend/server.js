@@ -23,9 +23,10 @@ app.use(express.json());
 app.use("/api", routes);
 app.use("/api/auth", authRoutes);
 app.use("/api/ai", aiRoutes);
+app.use(express.static(path.join(__dirname, "..", "frontend")));
 
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
+app.listen(PORT, "0.0.0.0", () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
